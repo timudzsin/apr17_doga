@@ -13,8 +13,31 @@ class ThemeController extends Controller
      */
     public function index()
     {
-        //
+        return Theme::all();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
 
     /**
      * Store a newly created resource in storage.

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreWordRequest;
 use App\Http\Requests\UpdateWordRequest;
 use App\Models\Word;
+use App\Models\Theme;
 
 class WordController extends Controller
 {
@@ -13,8 +14,40 @@ class WordController extends Controller
      */
     public function index()
     {
-        //
+        return Word::all();
     }
+
+
+
+    public function wordsOfTheme(Theme $theme)
+    {
+        // A témához tartozó szavak lekérdezése
+        $wordsOfTheme = Word::all()->where('theme_id', $theme->id);
+
+        return $wordsOfTheme;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /**
      * Store a newly created resource in storage.
